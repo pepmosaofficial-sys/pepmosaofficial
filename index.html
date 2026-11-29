@@ -194,6 +194,36 @@ input:focus,select:focus,textarea:focus{
   .qrbox{width:min(280px,78vw)!important;height:min(280px,78vw)!important;min-width:0!important;margin:0 auto!important}
 }
 
+
+/* PEPMOSA custom admin-fee success modal */
+.pm-success-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(28,13,22,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pm-success-overlay.is-open{display:flex;animation:pmFadeIn .22s ease-out}
+.pm-success-card{position:relative;isolation:isolate;overflow:hidden;width:min(680px,100%);max-height:min(92vh,900px);overflow-y:auto;padding:42px 48px 36px;text-align:center;color:#641332;background:radial-gradient(ellipse at 50% 40%,#fffafd 0%,#fff0f6 48%,#ffdce9 100%);border:2px solid rgba(255,255,255,.96);border-radius:32px;box-shadow:0 0 0 1px rgba(213,79,137,.28),0 22px 80px rgba(29,4,17,.4),0 0 45px rgba(255,113,174,.34);animation:pmPop .38s cubic-bezier(.2,.8,.2,1)}
+.pm-success-card:before,.pm-success-card:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:290px;height:170px;border-radius:48% 52% 56% 44%;filter:blur(1px);opacity:.78;transform:rotate(-28deg);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,142,187,.64) 38%,rgba(255,255,255,.25) 62%,rgba(204,49,111,.24))}
+.pm-success-card:before{top:-90px;left:-105px}.pm-success-card:after{right:-125px;bottom:-105px;transform:rotate(148deg)}
+.pm-success-close{position:absolute;top:17px;right:18px;width:42px;height:42px;border:1px solid #f5b5ce;border-radius:50%;background:#fffafd;color:#811c49;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(129,28,73,.12)}
+.pm-success-close:hover{background:#ffe6f0;transform:scale(1.04)}
+.pm-success-brand{margin:0 auto 18px;color:#81133f;font-family:Georgia,serif;font-size:clamp(28px,5vw,43px);letter-spacing:.13em;line-height:1}
+.pm-success-bow{display:block;margin-bottom:5px;color:#d63e83;font-family:Arial,sans-serif;font-size:27px;letter-spacing:0}
+.pm-success-tagline{display:block;margin-top:10px;color:#b42e69;font:800 10px/1.4 Arial,sans-serif;letter-spacing:.34em}
+.pm-success-check{display:grid;place-items:center;width:76px;height:76px;margin:24px auto 16px;border-radius:26px;background:linear-gradient(145deg,#f56da6,#c72e70);color:#fff;font-size:43px;box-shadow:0 10px 25px rgba(194,42,107,.25);transform:rotate(-7deg)}
+.pm-success-check span{transform:rotate(7deg)}
+.pm-success-title{margin:0;color:#6c1236;font:italic 700 clamp(29px,5vw,43px)/1.1 Georgia,serif}
+.pm-success-ribbon{position:relative;display:inline-block;margin:18px 0 17px;padding:12px 27px;background:linear-gradient(100deg,#d83e80,#f06b9f,#c82d70);color:#fff;font:800 clamp(14px,2.8vw,19px)/1.2 Arial,sans-serif;letter-spacing:.055em;box-shadow:0 7px 18px rgba(190,38,101,.2)}
+.pm-success-ribbon:before,.pm-success-ribbon:after{content:"";position:absolute;top:7px;z-index:-1;width:26px;height:38px;background:#a91f5a}
+.pm-success-ribbon:before{left:-13px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}.pm-success-ribbon:after{right:-13px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.pm-success-copy{max-width:510px;margin:0 auto 17px;color:#5d1836;font:500 16px/1.55 Arial,sans-serif}
+.pm-success-status{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:0 auto 17px;padding:12px 22px;border:1px solid #f6b4ce;border-radius:999px;background:rgba(255,219,234,.72);color:#ad245f;font:800 15px/1.3 Arial,sans-serif;letter-spacing:.035em}
+.pm-success-status i{font-style:normal;font-size:20px}
+.pm-success-reference{margin:0 auto 17px;padding:10px 14px;border:1px dashed #e99ab9;border-radius:13px;background:rgba(255,255,255,.58);color:#702143;font:600 13px/1.4 Arial,sans-serif}
+.pm-success-reference strong{color:#a91f5a;letter-spacing:.04em}
+.pm-success-email{max-width:500px;margin:0 auto;color:#5d1836;font:500 15px/1.55 Arial,sans-serif}
+.pm-success-heart{margin:18px auto 0;color:#d63e83;font-size:25px;letter-spacing:.18em}
+@keyframes pmFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pmPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.pm-success-overlay{padding:12px}.pm-success-card{padding:38px 19px 26px;border-radius:24px}.pm-success-close{top:11px;right:11px;width:36px;height:36px}.pm-success-check{width:65px;height:65px;margin-top:18px}.pm-success-ribbon{padding:11px 16px}.pm-success-copy{font-size:14px}.pm-success-status{font-size:12px;padding:10px 13px}.pm-success-email{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pm-success-overlay.is-open,.pm-success-card{animation:none}}
+
 </style>
 </head>
 <body><div class="page">
@@ -231,6 +261,22 @@ input:focus,select:focus,textarea:focus{
  <p class="disclaimer">♙ &nbsp; Submitting does not mean payment is approved.<br>Wait for admin verification and email confirmation.</p>
 </section>
 </main></div>
+
+<div class="pm-success-overlay" id="paymentSuccessModal" aria-hidden="true">
+  <section class="pm-success-card" role="dialog" aria-modal="true" aria-labelledby="pmSuccessTitle" aria-describedby="pmSuccessCopy">
+    <button class="pm-success-close" id="pmSuccessClose" type="button" aria-label="Close confirmation">×</button>
+    <div class="pm-success-brand"><span class="pm-success-bow" aria-hidden="true">🎀</span>PEPMOSA<span class="pm-success-tagline">ORGANIZED GROUP BUY</span></div>
+    <div class="pm-success-check" aria-hidden="true"><span>✓</span></div>
+    <h2 class="pm-success-title" id="pmSuccessTitle">Admin Fee Payment</h2>
+    <div class="pm-success-ribbon">SUBMITTED SUCCESSFULLY!</div>
+    <p class="pm-success-copy" id="pmSuccessCopy">Your Admin Fee payment submission has been received and is now pending review by our admin.</p>
+    <div class="pm-success-status"><i aria-hidden="true">◷</i> STATUS: PENDING REVIEW</div>
+    <div class="pm-success-reference">REFERENCE NO.: <strong id="pmSuccessReference">—</strong></div>
+    <p class="pm-success-email">You’ll receive an email once your payment is approved, including your private order form link.</p>
+    <div class="pm-success-heart" aria-hidden="true">──── ♡ ────</div>
+  </section>
+</div>
+
 <script>
 // Live address preview and cascading Philippine location dropdowns.
 const regionEl=document.getElementById("region");
@@ -383,6 +429,29 @@ loadLivePaymentSettings().catch(error=>{
   document.getElementById("gbName").textContent="Unable to load Group Buy settings";
   showQrError("Settings error: "+(error?.message||String(error))+". Please contact admin.");
 });
+
+function showPaymentSuccess(referenceNo){
+  const modal=document.getElementById("paymentSuccessModal");
+  document.getElementById("pmSuccessReference").textContent=referenceNo||"—";
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  document.getElementById("pmSuccessClose").focus();
+}
+function closePaymentSuccess(){
+  const modal=document.getElementById("paymentSuccessModal");
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.getElementById("pmSuccessClose").addEventListener("click",closePaymentSuccess);
+document.getElementById("paymentSuccessModal").addEventListener("click",event=>{
+  if(event.target.id==="paymentSuccessModal")closePaymentSuccess();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&document.getElementById("paymentSuccessModal").classList.contains("is-open"))closePaymentSuccess();
+});
+
 submitBtn.addEventListener("click",async()=>{
   if(!liveSettings||liveSettings.group_buy_status!=="Open")return;
   const get=id=>document.getElementById(id);
@@ -417,7 +486,7 @@ submitBtn.addEventListener("click",async()=>{
     document.getElementById("buyerForm").reset();
     get("note").value="";
     updateCompleteAddress();resetLocationSelects();fillSelect(regionEl,regionsCache,"Select Region");
-    alert("Admin Fee payment submitted successfully!\\nReference No.: "+data.reference_no+"\\nStatus: PENDING REVIEW");
+    showPaymentSuccess(data.reference_no);
   }catch(error){
     console.error("PEPMOSA payment submission failed:",error);
     if(uploadedPath)await PEPMOSA_SB.storage.from("admin-fee-proofs").remove([uploadedPath]);
