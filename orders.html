@@ -130,6 +130,69 @@ input,select{border-color:#f2b6d0;border-radius:13px}.order{border-radius:21px;p
 .board-order{border-radius:21px;padding:19px;box-shadow:0 10px 28px rgba(139,18,68,.06)}.board-order .board-name{background:linear-gradient(115deg,#fff7fb,#f7cfe1)}
 .footer{padding-bottom:18px}
 @media(max-width:760px){.wrap{padding:14px 12px 40px}.hero{min-height:0;padding:24px 21px}.brand{min-height:82px}.brand img{width:175px;max-height:85px}.hero h1{font-size:40px}.panel{padding:17px}}
+
+/* PEPMOSA FINAL MOCKUP-MATCH LAYOUT */
+body{background:#fff8fb!important;color:#381327!important}
+.wrap{width:min(100% - 40px,1000px)!important;max-width:1000px!important;margin:0 auto!important;padding:28px 0 60px!important}
+.hero{min-height:190px!important;padding:25px 29px!important;border-radius:24px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:20px!important;background:linear-gradient(110deg,#fff 0%,#fff8fb 52%,#f8d9e8 100%)!important;border:1px solid #f2a4c5!important;box-shadow:0 14px 36px rgba(145,13,70,.08)!important}
+.hero:after{right:17%!important;top:-225px!important;width:300px!important;height:300px!important}
+.brand{height:64px!important;min-height:64px!important;margin:0 0 7px!important}
+.brand img{width:175px!important;height:64px!important;max-height:64px!important;object-fit:contain!important;object-position:left center!important;border-radius:0!important;filter:drop-shadow(0 4px 8px rgba(157,14,75,.10))!important}
+.brand.logo-fallback:after{font-size:27px!important;letter-spacing:5px!important}
+.hero h1{font:900 clamp(38px,5vw,48px)/.91 Georgia,serif!important;letter-spacing:-1.4px!important;margin:0 0 10px!important;color:#a00d50!important}
+.sub{font-size:13px!important}
+.meta{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;align-self:center!important}
+.pill{min-width:130px!important;padding:12px 14px!important;border-radius:15px!important;background:rgba(255,255,255,.93)!important}
+.pill span{font-size:12px!important}
+.shipping-legend{margin:14px 0 11px!important}
+.shiptag{padding:8px 13px!important;font-size:11px!important}
+.intro{font-size:12px!important;margin:0 0 16px!important}
+.panel{padding:20px!important;margin:16px 0!important;border-radius:20px!important;background:#fff!important;box-shadow:0 12px 32px rgba(145,13,70,.055)!important}
+#gate{width:min(100%,650px)!important;max-width:650px!important;margin:26px auto!important;padding:24px 25px!important}
+#gate h2{font-size:21px!important}
+#gate>p{font-size:12px!important}
+#gate .field{margin:12px 0!important}
+#gate input{height:47px!important}
+#gate button{height:49px!important;margin-top:7px!important}
+#mine .toolbar h2,#mine .toolbar p{margin-left:0!important}
+.mine-layout{grid-template-columns:minmax(0,1fr) 255px!important;gap:14px!important}
+#myOrder .order{padding:14px!important;border-radius:16px!important}
+.order-head{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr) 145px!important;gap:9px!important}
+.order-number{padding:12px 10px!important;font-size:12px!important}
+.inline-field label{font-size:9px!important}
+.inline-field.name-field input{font-size:22px!important}
+.items{min-width:0!important}
+.items th{font-size:9px!important;padding:12px 8px!important}
+.items td{font-size:12px!important;padding:7px 6px!important}
+.items select,.items input{padding:9px 8px!important;font-size:12px!important}
+.totals{gap:8px!important;margin-top:12px!important}
+.total-box{padding:12px 12px!important;font-size:9px!important}
+.total-box strong{font-size:16px!important}
+.total-box.grand strong{font-size:19px!important}
+#save{height:47px!important;margin-top:11px!important}
+.kit-panel{padding:15px!important;border-radius:17px!important}
+.kit-head h3{font-size:18px!important}
+.kit-summary{margin:12px 0 8px!important;padding:9px 11px!important}
+.kit-summary strong{font-size:22px!important}
+.kit-item{padding:10px 0!important}
+.kit-name{font-size:11px!important}
+.kit-note{font-size:9px!important}
+.board-order{padding:14px!important;border-radius:17px!important}
+.board-order .order-head{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr) 145px!important}
+.board-order .board-name{font-size:19px!important}
+@media(max-width:760px){
+.wrap{width:calc(100% - 24px)!important;padding:14px 0 38px!important}
+.hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:20px!important;min-height:0!important}
+.brand{height:55px!important;min-height:55px!important}.brand img{height:55px!important;width:150px!important}
+.hero h1{font-size:38px!important}
+.meta{width:100%!important;flex-wrap:wrap!important}.pill{flex:1!important;min-width:120px!important}
+.panel{padding:14px!important}
+.mine-layout{grid-template-columns:1fr!important}
+.order-head,.board-order .order-head{grid-template-columns:1fr 1fr!important}
+.order-number{grid-column:1/-1!important}
+.items{min-width:620px!important}
+.total-box{padding:11px!important}
+}
 </style></head><body><main class="wrap">
 <section class="hero"><div><div class="brand"><img src="/pepMosa-logo.jpg?v=3" alt="PEPMOSA logo" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback')"></div><h1>GROUP BUY<br>ORDER FORM</h1><p class="sub">Please complete your order details below.</p></div><div class="meta"><div class="pill"><b>GROUP BUY</b><span id="gbName">To be announced</span></div><div class="pill"><b>ORDER DEADLINE</b><span id="deadline">To be announced</span></div></div></section><div class="shipping-legend"><span class="shiptag">Luzon · ₱100</span><span class="shiptag">Visayas · ₱150</span><span class="shiptag">Mindanao · ₱180</span></div><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
 <section class="panel" id="gate"><h2>Buyer access</h2><p>Enter the email address used for your approved Admin Fee payment. The system will check your payment status.</p><div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><button id="check">CHECK PAYMENT & OPEN ORDER FORM</button><p id="msg" class="muted"></p></section>
