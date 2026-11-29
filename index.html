@@ -185,6 +185,7 @@ input:focus,select:focus,textarea:focus{
 }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 </head>
 <body><div class="page">
 <header class="hero">
@@ -222,116 +223,21 @@ input:focus,select:focus,textarea:focus{
 </section>
 </main></div>
 <script>
-// Live address preview and cascading Philippine location dropdowns.
-const regionEl=document.getElementById("region");
-const provinceEl=document.getElementById("province");
-const cityEl=document.getElementById("city");
-const barangayEl=document.getElementById("barangay");
-const streetEl=document.getElementById("street");
-const addressOutput=document.getElementById("addressOutput");
-const PSGC_API="https://psgc.cloud/api/v2";
-let selectedRegionCities=[];
-function fillSelect(el,items,placeholder){
-  el.innerHTML="";
-  const first=document.createElement("option");
-  first.value=""; first.textContent=placeholder; el.appendChild(first);
-  items.forEach(item=>{
-    const option=document.createElement("option");
-    option.value=item.code; option.textContent=item.name;
-    el.appendChild(option);
-  });
-  el.disabled=items.length===0;
-}
-async function fetchLocations(path){
-  const response=await fetch(PSGC_API+path);
-  if(!response.ok) throw new Error("Location service unavailable");
-  const payload=await response.json();
-  return Array.isArray(payload)?payload:(payload.data||[]);
-}
-function selectedLabel(el){
-  return el.selectedIndex>0 ? el.options[el.selectedIndex].text : "";
-}
-function updateCompleteAddress(){
-  const pieces=[
-    streetEl.value.trim(),
-    selectedLabel(barangayEl),
-    selectedLabel(cityEl),
-    provinceEl.value==="__ncr__" ? "" : selectedLabel(provinceEl),
-    selectedLabel(regionEl)
-  ].filter(Boolean);
-  addressOutput.textContent=pieces.length?pieces.join(", "):"Will appear here.";
-}
-function resetLocationSelects(){
-  fillSelect(provinceEl,[],"Select region first");
-  fillSelect(cityEl,[],"Select province first");
-  fillSelect(barangayEl,[],"Select city / municipality first");
-}
-async function loadRegions(){
-  try{
-    const regions=await fetchLocations("/regions");
-    fillSelect(regionEl,regions,"Select Region");
-  }catch(error){
-    fillSelect(regionEl,[],"Unable to load regions — refresh to retry");
-  }
-}
-regionEl.addEventListener("change",async()=>{
-  resetLocationSelects(); selectedRegionCities=[];
-  updateCompleteAddress();
-  if(!regionEl.value)return;
-  try{
-    const [provinces,cities]=await Promise.all([
-      fetchLocations(`/regions/${encodeURIComponent(regionEl.value)}/provinces`),
-      fetchLocations(`/regions/${encodeURIComponent(regionEl.value)}/cities-municipalities`)
-    ]);
-    selectedRegionCities=cities;
-    if(provinces.length){
-      fillSelect(provinceEl,provinces,"Select Province");
-    }else{
-      // NCR has no provinces; show this clearly, then allow city selection.
-      fillSelect(provinceEl,[{code:"__ncr__",name:"Not applicable — NCR"}],"Select Province");
-      provinceEl.value="__ncr__";
-      fillSelect(cityEl,cities,"Select City / Municipality");
-    }
-  }catch(error){
-    fillSelect(provinceEl,[],"Unable to load provinces");
-  }
-  updateCompleteAddress();
-});
-provinceEl.addEventListener("change",async()=>{
-  fillSelect(cityEl,[],"Loading cities / municipalities…");
-  fillSelect(barangayEl,[],"Select city / municipality first");
-  if(!provinceEl.value){updateCompleteAddress();return;}
-  if(provinceEl.value==="__ncr__"){
-    fillSelect(cityEl,selectedRegionCities,"Select City / Municipality");
-    updateCompleteAddress();return;
-  }
-  try{
-    const cities=await fetchLocations(`/provinces/${encodeURIComponent(provinceEl.value)}/cities-municipalities`);
-    fillSelect(cityEl,cities,"Select City / Municipality");
-  }catch(error){
-    fillSelect(cityEl,[],"Unable to load cities / municipalities");
-  }
-  updateCompleteAddress();
-});
-cityEl.addEventListener("change",async()=>{
-  fillSelect(barangayEl,[],"Loading barangays…");
-  if(!cityEl.value){updateCompleteAddress();return;}
-  try{
-    const barangays=await fetchLocations(`/cities-municipalities/${encodeURIComponent(cityEl.value)}/barangays`);
-    fillSelect(barangayEl,barangays,"Select Barangay");
-  }catch(error){
-    fillSelect(barangayEl,[],"Unable to load barangays");
-  }
-  updateCompleteAddress();
-});
-barangayEl.addEventListener("change",updateCompleteAddress);
-streetEl.addEventListener("input",updateCompleteAddress);
-loadRegions();
-
-// Preview values only: connect these to Admin Settings/backend for live use.
-const ADMIN_SETTINGS_PREVIEW={groupBuyName:"GROUP BUY NAME",adminFee:0,paymentQrUrl:""};
-document.getElementById("gbName").textContent=ADMIN_SETTINGS_PREVIEW.groupBuyName;
-document.getElementById("feeAmount").textContent="₱"+Number(ADMIN_SETTINGS_PREVIEW.adminFee).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
-if(ADMIN_SETTINGS_PREVIEW.paymentQrUrl){const img=new Image();img.src=ADMIN_SETTINGS_PREVIEW.paymentQrUrl;img.alt="PEPMOSA payment QR";document.getElementById("qrBox").replaceChildren(img)}
-document.getElementById("submit").addEventListener("click",()=>alert("Design preview only. Connect the form to the PEPMOSA backend before accepting real payments."));
+const SB=window.supabase.createClient('https://hknjhcymnfiyzcowpkzf.supabase.co','sb_publishable_gj7qsqqZtVfUpoTIl4EWyQ_niJisnrV');
+const regionEl=document.getElementById('region'),provinceEl=document.getElementById('province'),cityEl=document.getElementById('city'),barangayEl=document.getElementById('barangay'),streetEl=document.getElementById('street'),addressOutput=document.getElementById('addressOutput');
+const PSGC_API='https://psgc.cloud/api/v2';let selectedRegionCities=[];
+function fillSelect(el,items,placeholder){el.innerHTML='';let o=document.createElement('option');o.value='';o.textContent=placeholder;el.append(o);items.forEach(x=>{let z=document.createElement('option');z.value=x.code;z.textContent=x.name;el.append(z)});el.disabled=!items.length}
+async function fetchLocations(path){let r=await fetch(PSGC_API+path);if(!r.ok)throw Error('Location lookup failed');let d=await r.json();return Array.isArray(d)?d:(d.data||[])}
+function label(el){return el.selectedIndex>0?el.options[el.selectedIndex].text:''}
+function updateAddress(){addressOutput.textContent=[streetEl.value.trim(),label(barangayEl),label(cityEl),provinceEl.value==='__ncr__'?'':label(provinceEl),label(regionEl)].filter(Boolean).join(', ')||'Will appear here.'}
+function reset(){fillSelect(provinceEl,[],'Select region first');fillSelect(cityEl,[],'Select province first');fillSelect(barangayEl,[],'Select city / municipality first')}
+async function loadRegions(){try{fillSelect(regionEl,await fetchLocations('/regions'),'Select Region')}catch(e){fillSelect(regionEl,[],'Unable to load regions — refresh to retry')}}
+regionEl.addEventListener('change',async()=>{reset();selectedRegionCities=[];if(regionEl.value){try{let [ps,cs]=await Promise.all([fetchLocations(`/regions/${regionEl.value}/provinces`),fetchLocations(`/regions/${regionEl.value}/cities-municipalities`)]);selectedRegionCities=cs;if(ps.length)fillSelect(provinceEl,ps,'Select Province');else{fillSelect(provinceEl,[{code:'__ncr__',name:'Not applicable — NCR'}],'Select Province');provinceEl.value='__ncr__';fillSelect(cityEl,cs,'Select City / Municipality')}}catch(e){alert('Unable to load provinces. Please refresh.')}}updateAddress()});
+provinceEl.addEventListener('change',async()=>{fillSelect(cityEl,[],'Loading cities…');fillSelect(barangayEl,[],'Select city / municipality first');if(provinceEl.value){try{fillSelect(cityEl,provinceEl.value==='__ncr__'?selectedRegionCities:await fetchLocations(`/provinces/${provinceEl.value}/cities-municipalities`),'Select City / Municipality')}catch(e){alert('Unable to load cities.')}}updateAddress()});
+cityEl.addEventListener('change',async()=>{fillSelect(barangayEl,[],'Loading barangays…');if(cityEl.value){try{fillSelect(barangayEl,await fetchLocations(`/cities-municipalities/${cityEl.value}/barangays`),'Select Barangay')}catch(e){alert('Unable to load barangays.')}}updateAddress()});
+[barangayEl,streetEl].forEach(x=>x.addEventListener('change',updateAddress));streetEl.addEventListener('input',updateAddress);loadRegions();
+function showFee(v){document.getElementById('feeAmount').textContent='₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+async function loadLiveSettings(){let {data,error}=await SB.from('admin_fee_settings').select('*').eq('id',1).single();if(error){console.error(error);return}document.getElementById('gbName').textContent=data.group_buy_name||'GROUP BUY NAME';showFee(data.fee_amount);let ins=document.querySelector('.instructions');if(ins&&data.payment_instructions)ins.innerHTML='<h3>Payment Instructions</h3><div style="white-space:pre-wrap">'+data.payment_instructions.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</div>';let submit=document.getElementById('submit');if(data.group_buy_status!=='Open'){submit.disabled=true;submit.textContent=data.group_buy_status==='Closed'?'GROUP BUY CLOSED':'COMING SOON';}if(data.qr_path){let {data:u}=SB.storage.from('admin-fee-qr').getPublicUrl(data.qr_path);let img=new Image();img.src=u.publicUrl;img.alt='PEPMOSA payment QR';document.getElementById('qrBox').replaceChildren(img)}}
+loadLiveSettings();
+document.getElementById('submit').addEventListener('click',async()=>{const form=document.getElementById('buyerForm');if(!form.reportValidity())return;const proof=document.getElementById('proof').files[0];if(!proof){alert('Please upload your payment proof.');return}if(proof.size>8*1024*1024){alert('File must be 8MB or less.');return}const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Submitting…';try{const ext=(proof.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${crypto.randomUUID()}.${ext}`;let up=await SB.storage.from('admin-fee-proofs').upload(path,proof,{contentType:proof.type||'application/octet-stream',upsert:false});if(up.error)throw up.error;const row={full_name:document.getElementById('fullName').value.trim(),email:document.getElementById('email').value.trim().toLowerCase(),contact_number:document.getElementById('phone').value.trim(),whatsapp_name:document.getElementById('whatsapp').value.trim(),region:label(regionEl),province:provinceEl.value==='__ncr__'?'NCR':label(provinceEl),city_municipality:label(cityEl),barangay:label(barangayEl),street_address:streetEl.value.trim(),proof_path:path,status:'pending'};let ins=await SB.from('admin_fee_applications').insert(row).select('reference_no').single();if(ins.error)throw ins.error;alert('Application submitted! Reference: '+ins.data.reference_no+'\nYour status is PENDING. Please wait for PEPMOSA admin approval.');form.reset();reset();updateAddress();document.getElementById('proof').value='';}catch(e){console.error(e);alert('Submission failed: '+(e.message||'Please try again.'));}finally{btn.disabled=false;btn.textContent='➤  Submit Admin Fee Payment'}});
 </script></body></html>
