@@ -73,6 +73,71 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #board .toolbar button{padding:9px 14px;font-size:10px}
 @media(max-width:900px){.wrap{width:calc(100% - 24px);padding-top:12px}.hero{grid-template-columns:1fr;gap:12px;min-height:0}.hero>div:first-child{grid-template-columns:150px minmax(0,1fr)}.brand{width:150px;height:145px}.brand img{width:150px;height:145px}.meta{justify-content:flex-start}.mine-layout{grid-template-columns:1fr}.kit-list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.kit-note{grid-column:1/-1}}
 @media(max-width:600px){.wrap{width:calc(100% - 14px);padding-top:7px}.hero{padding:12px;border-radius:17px}.hero>div:first-child{grid-template-columns:88px minmax(0,1fr);column-gap:8px}.brand{width:88px;height:96px}.brand img{width:88px;height:96px}.hero h1{font-size:28px;letter-spacing:-.7px}.hero .sub{font-size:12px}.hero:after{font-size:62px;right:0}.meta{gap:6px}.pill{min-width:0;flex:1;padding:8px}.pill b{font-size:8px}.pill span{font-size:10px}.panel{padding:11px;border-radius:16px}.order-head,.board-order .order-head{grid-template-columns:1fr 1fr}.order-number{grid-column:1/-1}.items{min-width:610px}.totals{grid-template-columns:1fr}.kit-list{grid-template-columns:1fr}.toolbar{align-items:flex-start}.panel h2{font-size:21px}}
+</style><style id="pepmosa-luxe">
+:root{--wine:#74143d;--berry:#9d2458;--rose:#d985a8;--blush:#f8e7ee;--line:#ead0db;--ink:#402333;--muted:#987b89;--paper:#fffdfd}
+body{font-family:Inter,"Aptos",Arial,sans-serif;color:var(--ink);background:#fbf5f7;background-image:radial-gradient(ellipse at 12% 0%,#f8e2eb 0,transparent 34%),radial-gradient(ellipse at 90% 20%,#f4e2e9 0,transparent 30%);background-attachment:fixed}
+.wrap{width:min(100% - 52px,1320px);padding:28px 0 60px}
+.hero{min-height:250px;padding:25px 34px;border:1px solid #e8c4d2;border-radius:4px 34px 4px 34px;background:linear-gradient(112deg,#fff 0%,#fffafb 54%,#f5e0e9 100%);box-shadow:0 20px 55px #5b1a3510;grid-template-columns:minmax(0,1fr) auto;gap:22px}
+.hero:before{inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300'%3E%3Cpath d='M-40 34 C180 150 290 -40 470 55 S770 155 970 35 S1230 -30 1440 62' fill='none' stroke='%23e8b8cb' stroke-width='1.2'/%3E%3Cpath d='M-30 260 C160 125 300 315 500 225 S800 100 1000 225 S1250 300 1440 180' fill='none' stroke='%23e8b8cb' stroke-width='1.2'/%3E%3C/svg%3E");background-size:cover}
+.hero:after{content:"";width:145px;height:145px;right:20px;top:-58px;border:1px solid #e9cbd7;border-radius:50%;font-size:0;opacity:.7}
+.hero>div:first-child{grid-template-columns:190px minmax(0,1fr);column-gap:28px}
+.brand{width:190px;height:190px;padding:5px;background:transparent}
+.brand img{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 7px 12px #6c17391c)}
+.hero h1{font-family:"Bodoni 72","Didot","Times New Roman",serif;font-weight:600;font-size:clamp(44px,5vw,68px);line-height:.91;letter-spacing:-1.8px;color:#79143f;text-shadow:none}
+.hero .sub{font-family:"Baskerville","Times New Roman",serif;font-size:20px;font-weight:400;color:#986078;letter-spacing:.1px}
+.meta{align-self:center;gap:10px}
+.pill{min-width:155px;padding:16px 17px;border:1px solid #e8cbd6;border-radius:3px 18px 3px 18px;background:#fffdfd;box-shadow:none;color:var(--wine)}
+.pill b{font-size:9px;letter-spacing:1.6px;font-weight:700}.pill span{font-family:"Baskerville",Georgia,serif;font-size:14px}
+.shipping-legend{gap:9px;margin:16px 0 11px}
+.shiptag{padding:9px 17px;border:1px solid #e8cbd6;border-radius:22px;background:#fff;color:#8c3156;font-size:11px;letter-spacing:.2px;box-shadow:none}
+.intro{font-size:12px;color:#8e7180;letter-spacing:.1px;margin-bottom:18px}
+.panel{padding:22px;margin:17px 0;border:1px solid #ead2dc;border-radius:4px 24px 4px 24px;background:rgba(255,255,255,.94);box-shadow:0 14px 38px #58152e08}
+.panel h2{font-family:"Bodoni 72","Didot",Georgia,serif;font-weight:600;font-size:27px;color:#71143c}
+.panel>p,.toolbar p{font-size:11px;color:#987d8a}
+.toolbar{margin-bottom:16px}
+.toolbar button{border-radius:3px 14px 3px 14px}
+button{background:linear-gradient(110deg,#7e173f,#a72b5d);border-radius:3px 14px 3px 14px;box-shadow:0 7px 16px #74143d1a;letter-spacing:.35px}
+button.secondary{background:#f8eaf0;border:1px solid #e8cbd6;color:#7e173f;box-shadow:none}
+input,select{border:1px solid #e7cbd6;border-radius:3px 12px 3px 12px;background:#fffdfd;color:#4d2638}
+input:focus,select:focus{border-color:#bd6a8d;box-shadow:0 0 0 3px #f7e8ef}
+#gate{max-width:650px;padding:30px;margin:30px auto}
+#gate h2{font-size:30px}
+#gate button{margin-top:7px}
+.mine-layout{grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+#myOrder .order{padding:17px;border:1px solid #ead3dc;border-radius:3px 19px 3px 19px;background:#fffdfd}
+.order-head{grid-template-columns:110px minmax(0,1fr) minmax(0,.8fr) 150px;gap:11px;padding-bottom:14px}
+.order-number{border-radius:3px 13px 3px 13px;background:#851b46;letter-spacing:.5px}
+.inline-field label,.field label{color:#8c3156;letter-spacing:1.2px}
+.inline-field.name-field input{font-family:"Baskerville",Georgia,serif;font-size:24px;font-style:italic;background:#fbf0f4;color:#811c46}
+.items th{background:#811a45;font-size:9px;letter-spacing:.9px;padding:12px 9px}
+.items td{padding:9px 8px;font-size:12px;border-bottom:1px solid #f0dfe6}
+.items tr:nth-child(even) td{background:#fff9fb}
+.items select,.items input{border-radius:3px 9px 3px 9px;padding:8px 9px}
+.items .price,.items .line-total{color:#78163f;font-size:12px}
+.items .remove{background:#f8e8ef;color:#8b1b49;border-radius:50%;box-shadow:none}
+.item-actions button{border-radius:3px 12px 3px 12px}
+.totals{gap:10px;margin-top:13px}
+.total-box{padding:13px;border:1px solid #ead0dc;border-radius:3px 14px 3px 14px;background:#fffafb;color:#84234b;font-size:9px;letter-spacing:.45px}
+.total-box strong{font-family:"Baskerville",Georgia,serif;font-size:19px;color:#482536}
+.total-box.grand{background:linear-gradient(110deg,#77153e,#a52a5b);border-color:#9b2857}
+.total-box.grand strong{font-size:21px}
+#save{padding:14px;font-size:12px;letter-spacing:1px}
+.kit-panel{padding:18px;border:1px solid #ead0dc;border-radius:3px 20px 3px 20px;background:linear-gradient(155deg,#fff,#fcf3f7);box-shadow:none}
+.kit-kicker{font-size:9px;letter-spacing:1.7px;color:#9b3b63}
+.kit-head h3{font-family:"Bodoni 72","Didot",Georgia,serif;font-size:24px;font-weight:600;color:#74143d}
+.kit-head p{font-size:10px;color:#987d8a}
+.kit-icon{width:38px;height:38px;border-radius:50%;background:#851b46;box-shadow:0 4px 10px #851b4622}
+.kit-summary{background:#f8e8ef;color:#811c46;border-radius:3px 12px 3px 12px}
+.kit-item{border-top:1px solid #efdee5;padding:12px 0}
+.kit-name,.kit-count{font-size:11px}
+.kit-track{height:6px;background:#f1dfe7}.kit-track>span{background:linear-gradient(90deg,#811b46,#c36a8d)}
+.kit-foot{font-size:9px;color:#987b89}.kit-state{font-size:9px;color:#a45b22}
+.kit-note{border:1px solid #ead0dc;border-radius:3px 12px 3px 12px;background:#fff;color:#8c6a7b;font-size:9px}
+.board-order{padding:16px;border:1px solid #ead0dc;border-radius:3px 18px 3px 18px}
+.board-order .items th{padding:11px 9px}
+#board .toolbar h2{font-size:27px}
+@media(max-width:900px){.wrap{width:calc(100% - 28px)}.hero{padding:20px}.hero>div:first-child{grid-template-columns:145px minmax(0,1fr);column-gap:15px}.brand{width:145px;height:145px}.mine-layout{grid-template-columns:1fr}.kit-list{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{width:calc(100% - 14px);padding-top:8px}.hero{padding:13px;border-radius:3px 18px 3px 18px}.hero>div:first-child{grid-template-columns:82px minmax(0,1fr);column-gap:10px}.brand{width:82px;height:90px}.hero h1{font-size:28px;letter-spacing:-.5px}.hero .sub{font-size:12px}.meta{gap:7px}.pill{padding:9px;min-width:0}.panel{padding:12px;border-radius:3px 16px 3px 16px}.panel h2{font-size:23px}.order-head,.board-order .order-head{grid-template-columns:1fr 1fr}.order-number{grid-column:1/-1}.totals{grid-template-columns:1fr}.kit-list{grid-template-columns:1fr}.toolbar{align-items:flex-start}.total-box strong{font-size:18px}}
 </style></head><body><main class="wrap">
 <section class="hero"><div><div class="brand"><img src="/pepMosa-logo.jpg?v=3" alt="PEPMOSA logo" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback')"></div><h1>GROUP BUY<br>ORDER FORM</h1><p class="sub">Please complete your order details below.</p></div><div class="meta"><div class="pill"><b>GROUP BUY</b><span id="gbName">To be announced</span></div><div class="pill"><b>ORDER DEADLINE</b><span id="deadline">To be announced</span></div></div></section><div class="shipping-legend"><span class="shiptag">Luzon · ₱100</span><span class="shiptag">Visayas · ₱150</span><span class="shiptag">Mindanao · ₱180</span></div><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
 <section class="panel" id="gate"><h2>Buyer access</h2><p>Enter the email address used for your approved Admin Fee payment. The system will check your payment status.</p><div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><button id="check">CHECK PAYMENT & OPEN ORDER FORM</button><p id="msg" class="muted"></p></section>
