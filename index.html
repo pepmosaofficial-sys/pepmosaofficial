@@ -240,7 +240,8 @@ const barangayEl=document.getElementById("barangay");
 const streetEl=document.getElementById("street");
 const addressOutput=document.getElementById("addressOutput");
 const PSGC_API="https://psgc.cloud/api/v2";
-let selectedRegionCities=[];\nlet regionsCache=[];
+let selectedRegionCities=[];
+let regionsCache=[];
 function fillSelect(el,items,placeholder){
   el.innerHTML="";
   const first=document.createElement("option");
