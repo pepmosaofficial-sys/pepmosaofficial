@@ -478,15 +478,18 @@ submitBtn.addEventListener("click",async()=>{
       barangay:selectedLabel(barangayEl),
       street_address:get("street").value.trim(),
       proof_path:uploadedPath,
+      reference_no:"PEP-"+crypto.randomUUID().replace(/-/g,"").slice(0,10).toUpperCase(),
       status:"pending",
       admin_note:get("note").value.trim()||null
     };
-    const {data,error}=await PEPMOSA_SB.from("admin_fee_applications").insert(row).select("reference_no").single();
+    // Public buyers may INSERT pending applications but must not SELECT private application rows.
+    // Generate the reference number before INSERT so submission does not request a returned row.
+    const {error}=await PEPMOSA_SB.from("admin_fee_applications").insert(row);
     if(error)throw error;
     document.getElementById("buyerForm").reset();
     get("note").value="";
     updateCompleteAddress();resetLocationSelects();fillSelect(regionEl,regionsCache,"Select Region");
-    showPaymentSuccess(data.reference_no);
+    showPaymentSuccess(row.reference_no);
   }catch(error){
     console.error("PEPMOSA payment submission failed:",error);
     if(uploadedPath)await PEPMOSA_SB.storage.from("admin-fee-proofs").remove([uploadedPath]);
