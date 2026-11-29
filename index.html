@@ -365,8 +365,8 @@ async function loadLivePaymentSettings(){
   }
   qrBox.replaceChildren();
   if(data.qr_path){
-    const {data:publicUrl}=PEPMOSA_SB.storage.from("admin-fee-qr").getPublicUrl(data.qr_path);
-    const img=document.createElement("img");img.alt="PEPMOSA Admin Fee Payment QR";img.src=publicUrl;
+    const {data:publicUrlData}=PEPMOSA_SB.storage.from("admin-fee-qr").getPublicUrl(data.qr_path);
+    const img=document.createElement("img");img.alt="PEPMOSA Admin Fee Payment QR";img.src=publicUrlData.publicUrl;
     img.onerror=()=>showQrError("Uploaded QR could not be displayed. Please check the QR file in Admin Settings.");
     qrBox.append(img);
   }else showQrError("No payment QR has been uploaded yet.");
