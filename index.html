@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PEPMOSA | Admin Fee Payment</title>
+<title>PEPMOSA | Admin Fee Payment</title>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--wine:#790b3c;--deep:#4a0828;--pink:#f22979;--hot:#c80e5b;--pale:#fff0f6;--line:#f3a8c5;--ink:#42152b;--muted:#805b6c}
 *{box-sizing:border-box}body{margin:0;background:#fff4f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
@@ -230,7 +230,7 @@ const barangayEl=document.getElementById("barangay");
 const streetEl=document.getElementById("street");
 const addressOutput=document.getElementById("addressOutput");
 const PSGC_API="https://psgc.cloud/api/v2";
-let selectedRegionCities=[];
+let selectedRegionCities=[];\nlet regionsCache=[];
 function fillSelect(el,items,placeholder){
   el.innerHTML="";
   const first=document.createElement("option");
@@ -269,6 +269,7 @@ function resetLocationSelects(){
 async function loadRegions(){
   try{
     const regions=await fetchLocations("/regions");
+    regionsCache=regions;
     fillSelect(regionEl,regions,"Select Region");
   }catch(error){
     fillSelect(regionEl,[],"Unable to load regions — refresh to retry");
@@ -328,10 +329,91 @@ barangayEl.addEventListener("change",updateCompleteAddress);
 streetEl.addEventListener("input",updateCompleteAddress);
 loadRegions();
 
-// Preview values only: connect these to Admin Settings/backend for live use.
-const ADMIN_SETTINGS_PREVIEW={groupBuyName:"GROUP BUY NAME",adminFee:0,paymentQrUrl:""};
-document.getElementById("gbName").textContent=ADMIN_SETTINGS_PREVIEW.groupBuyName;
-document.getElementById("feeAmount").textContent="₱"+Number(ADMIN_SETTINGS_PREVIEW.adminFee).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
-if(ADMIN_SETTINGS_PREVIEW.paymentQrUrl){const img=new Image();img.src=ADMIN_SETTINGS_PREVIEW.paymentQrUrl;img.alt="PEPMOSA payment QR";document.getElementById("qrBox").replaceChildren(img)}
-document.getElementById("submit").addEventListener("click",()=>alert("Design preview only. Connect the form to the PEPMOSA backend before accepting real payments."));
+// Live PEPMOSA Supabase connection — keeps the original design intact.
+const PEPMOSA_SUPABASE_URL="https://hknjhcymnfiyzcowpkzf.supabase.co";
+const PEPMOSA_SUPABASE_KEY="sb_publishable_gj7qsqqZtVfUpoTIl4EWyQ_niJisnrV";
+const PEPMOSA_SB=window.supabase.createClient(PEPMOSA_SUPABASE_URL,PEPMOSA_SUPABASE_KEY);
+let liveSettings=null;
+const peso=n=>"₱"+Number(n||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const qrBox=document.getElementById("qrBox");
+const submitBtn=document.getElementById("submit");
+function showQrError(message){
+  qrBox.innerHTML='<div class="qr-placeholder">'+message+'</div>';
+}
+async function loadLivePaymentSettings(){
+  const {data,error}=await PEPMOSA_SB.from("admin_fee_settings").select("fee_amount,qr_path,group_buy_name,payment_instructions,group_buy_status").eq("id",1).single();
+  if(error) throw error;
+  liveSettings=data;
+  document.getElementById("gbName").textContent=data.group_buy_name||"PEPMOSA GROUP BUY";
+  document.getElementById("feeAmount").textContent=peso(data.fee_amount);
+  const instructions=data.payment_instructions||"Scan the QR code to pay the Admin Fee amount, then upload your payment proof.";
+  const instructionList=document.querySelector(".instructions ol");
+  if(instructions.trim()){
+    instructionList.innerHTML=instructions.split(/\\r?\\n/).filter(Boolean).map(line=>"<li>"+line.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+"</li>").join("");
+    if(!instructionList.children.length) instructionList.innerHTML="<li>Scan the QR code and pay the Admin Fee amount.</li><li>Upload a clear photo or PDF of your payment proof.</li><li>Submit the form and wait for approval.</li>";
+  }
+  qrBox.replaceChildren();
+  if(data.qr_path){
+    const {data:publicUrl}=PEPMOSA_SB.storage.from("admin-fee-qr").getPublicUrl(data.qr_path);
+    const img=document.createElement("img");img.alt="PEPMOSA Admin Fee Payment QR";img.src=publicUrl;
+    img.onerror=()=>showQrError("Uploaded QR could not be displayed. Please check the QR file in Admin Settings.");
+    qrBox.append(img);
+  }else showQrError("No payment QR has been uploaded yet.");
+  if(data.group_buy_status!=="Open"){
+    submitBtn.disabled=true;
+    submitBtn.textContent=data.group_buy_status==="Closed"?"GROUP BUY CLOSED":"COMING SOON";
+    submitBtn.style.opacity=".65";
+  }else{
+    submitBtn.disabled=false;submitBtn.textContent="➤  Submit Admin Fee Payment";submitBtn.style.opacity="1";
+  }
+}
+loadLivePaymentSettings().catch(error=>{
+  console.error("PEPMOSA settings load failed:",error);
+  document.getElementById("gbName").textContent="Unable to load Group Buy settings";
+  showQrError("Payment settings could not be loaded. Please refresh this page.");
+});
+submitBtn.addEventListener("click",async()=>{
+  if(!liveSettings||liveSettings.group_buy_status!=="Open")return;
+  const get=id=>document.getElementById(id);
+  const required=["fullName","email","phone","whatsapp","region","province","city","barangay","street"];
+  for(const id of required){if(!get(id).value.trim()){get(id).focus();alert("Please complete all required buyer information.");return;}}
+  const file=get("proof").files[0];
+  if(!file){get("proof").focus();alert("Please upload your payment proof.");return;}
+  if(file.size>8*1024*1024){alert("Payment proof must be 8 MB or smaller.");return;}
+  submitBtn.disabled=true;submitBtn.textContent="SUBMITTING…";
+  let uploadedPath=null;
+  try{
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    uploadedPath=crypto.randomUUID()+"."+ext;
+    const upload=await PEPMOSA_SB.storage.from("admin-fee-proofs").upload(uploadedPath,file,{contentType:file.type||"application/octet-stream",upsert:false});
+    if(upload.error)throw upload.error;
+    const row={
+      full_name:get("fullName").value.trim(),
+      email:get("email").value.trim().toLowerCase(),
+      contact_number:get("phone").value.trim(),
+      whatsapp_name:get("whatsapp").value.trim(),
+      region:selectedLabel(regionEl),
+      province:selectedLabel(provinceEl)==="Not applicable — NCR"?"NCR":selectedLabel(provinceEl),
+      city_municipality:selectedLabel(cityEl),
+      barangay:selectedLabel(barangayEl),
+      street_address:get("street").value.trim(),
+      proof_path:uploadedPath,
+      status:"pending",
+      admin_note:get("note").value.trim()||null
+    };
+    const {data,error}=await PEPMOSA_SB.from("admin_fee_applications").insert(row).select("reference_no").single();
+    if(error)throw error;
+    document.getElementById("buyerForm").reset();
+    get("note").value="";
+    updateCompleteAddress();resetLocationSelects();fillSelect(regionEl,regionsCache,"Select Region");
+    alert("Admin Fee payment submitted successfully!\\nReference No.: "+data.reference_no+"\\nStatus: PENDING REVIEW");
+  }catch(error){
+    console.error("PEPMOSA payment submission failed:",error);
+    if(uploadedPath)await PEPMOSA_SB.storage.from("admin-fee-proofs").remove([uploadedPath]);
+    alert("Submission failed: "+(error.message||"Please try again."));
+  }finally{
+    submitBtn.disabled=liveSettings?.group_buy_status!=="Open";
+    submitBtn.textContent=liveSettings?.group_buy_status==="Open"?"➤  Submit Admin Fee Payment":"GROUP BUY CLOSED";
+  }
+});
 </script></body></html>
