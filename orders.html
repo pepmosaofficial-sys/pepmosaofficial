@@ -82,9 +82,83 @@ input:focus,select:focus{border-color:#bd8da1!important;box-shadow:0 0 0 3px #f5
 .board-name{color:#78445b!important}
 @media(prefers-reduced-motion:no-preference){button{transition:filter .18s ease,transform .18s ease}button:hover{filter:brightness(1.03);transform:translateY(-1px)}}
 
+
+/* PEPMOSA clean editorial order-board refresh */
+:root{--wine:#71384f;--berry:#9d667e;--hot:#c18b9f;--ink:#382b32;--muted:#81717a;--line:#e8d9de;--pale:#f7eef1;--white:#fffdfa}
+*{box-sizing:border-box}
+body{font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--ink)!important;background:#faf8f6!important;background-image:radial-gradient(ellipse at 50% -10%,#f5e9ed 0,transparent 55%),linear-gradient(180deg,#fcfaf8,#f8f4f2)!important}
+.wrap{width:min(100% - 48px,1420px)!important;padding:0 0 42px!important}
+.site-nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #eadde1;margin-bottom:26px;padding:0 4px}
+.site-brand{display:flex;align-items:center;gap:14px;min-width:220px}
+.site-brand img{width:76px;height:58px;object-fit:contain}
+.site-brand strong{font:700 27px/1 Georgia,serif;letter-spacing:-.8px;color:#5d293e}
+.site-brand small{display:block;margin-top:5px;font-size:9px;letter-spacing:5px;color:#987b87}
+.nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-links a{color:#725263;text-decoration:none;font-size:13px;font-weight:650;padding:10px 15px;border-radius:24px}
+.nav-links a.active{background:#f3e6eb;color:#71384f}
+.hero{min-height:0;padding:18px 4px 22px;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;display:flex;justify-content:space-between;align-items:flex-end;gap:22px;overflow:visible}
+.hero:before,.hero:after{display:none!important}
+.hero>div:first-child{display:block!important;min-width:0}
+.brand{display:none!important}
+.hero h1{margin:0;color:#39252f!important;font:700 clamp(34px,4.2vw,54px)/1.04 Georgia,"Times New Roman",serif!important;letter-spacing:-1.5px;text-shadow:none!important}
+.hero .sub{margin:9px 0 0;color:#8a6878!important;font:500 13px/1.4 Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:2.8px;text-transform:uppercase}
+.meta{justify-content:flex-end;gap:10px}
+.pill{min-width:170px;padding:12px 16px;border:1px solid #e8d9de!important;border-radius:13px;background:#fffdfa!important;box-shadow:0 2px 8px #49303a08!important;color:#71384f!important}
+.pill b{font-size:9px;letter-spacing:1.1px;color:#927283}
+.pill span{font-size:13px;color:#49323d}
+.shipping-legend{margin:0 0 10px;padding:10px 14px;border:1px solid #eadde1;border-radius:13px;background:#fffdfa;gap:8px}
+.shiptag{padding:6px 11px;border:0!important;border-radius:20px;background:#f7eff2!important;color:#775163!important;font-size:11px;box-shadow:none!important}
+.intro{margin:0 0 18px;color:#82727a;font-size:12px}
+.panel{margin:16px 0;padding:22px;border:1px solid #e9dde1!important;border-radius:18px;background:#fffdfa!important;box-shadow:0 5px 18px #49303a09!important}
+.panel h2{margin:0;color:#503344!important;font:650 24px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.5px}
+.panel>p,.toolbar p{color:#8a7981!important;font-size:12px!important}
+button{border:1px solid #9c6a7e!important;border-radius:11px!important;background:#88566d!important;color:white!important;box-shadow:none!important;padding:11px 17px;font-weight:700!important;letter-spacing:.2px}
+button:hover{filter:brightness(1.04)}
+button.secondary,.items .remove{border:1px solid #e6d7dd!important;background:#f8f1f3!important;color:#71485a!important;box-shadow:none!important}
+input,select{border:1px solid #e5d8dd!important;border-radius:10px!important;background:#fff!important;color:#44343c!important;padding:11px 12px}
+input:focus,select:focus{border-color:#b78b9e!important;box-shadow:0 0 0 3px #f3e9ed!important}
+.field label,.inline-field label{color:#8b6678!important;font-size:10px!important;letter-spacing:1px}
+.access-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1.18fr);gap:18px;align-items:stretch}
+#gate{max-width:none;margin:16px 0;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+#gate button{width:100%;margin-top:8px}
+.kit-panel{position:static!important;margin:16px 0;padding:22px!important;border:1px solid #e9dde1!important;border-radius:18px!important;background:#fffdfa!important;box-shadow:0 5px 18px #49303a09!important}
+.kit-head h3{font:650 22px/1.2 Inter,system-ui,sans-serif!important;color:#503344!important}
+.kit-kicker{color:#987587!important;font-size:9px;letter-spacing:1.3px}
+.kit-icon{background:#f1e5e9!important;color:#795367!important;box-shadow:none!important}
+.kit-summary{background:#f7eff2!important;color:#765065!important;border-radius:12px}
+.kit-track{background:#eee5e8!important}
+.kit-track>span{background:linear-gradient(90deg,#987085,#c29baa)!important}
+.kit-note{background:#faf6f6!important;border:1px solid #eee1e5!important;color:#83727a!important}
+.mine-layout{display:block!important}
+#mine .kit-panel{display:none!important}
+#mine .order{padding:16px!important;border:1px solid #eadde1!important;border-radius:15px!important;background:#fff!important}
+.order-head,.board-order .order-head{border-bottom:1px solid #eee3e7!important}
+.order-number{background:#f1e6ea!important;color:#70485a!important;border-radius:10px!important}
+.inline-field.name-field input{background:#fbf7f7!important;color:#70485a!important;font:600 19px Georgia,serif!important}
+.items-wrap{border:1px solid #eee3e7!important;border-radius:11px!important}
+.items th{background:#f3e9ed!important;color:#654557!important;font-size:9px!important}
+.items th:first-child{border-radius:0}
+.items th:last-child{border-radius:0}
+.items td{background:#fff!important;border-bottom:1px solid #f0e7ea!important}
+.items tr:nth-child(even) td{background:#fcf9f9!important}
+.items .price,.items .line-total{color:#70485a!important}
+.total-box{background:#faf6f6!important;border-color:#eadde1!important;color:#775568!important}
+.total-box strong{color:#40323a!important}
+.total-box.grand{background:#80556b!important;border-color:#80556b!important}
+.total-box.grand strong{color:#fff!important}
+.board-order{padding:16px!important;border:1px solid #eadde1!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 12px #49303a08!important}
+.board-order .board-name{color:#70485a!important;font:600 18px Georgia,serif!important}
+.board-order .contact-value{border-color:#eee3e7!important;background:#fcf9f9!important}
+#board .toolbar h2{font:650 24px Inter,system-ui,sans-serif!important;color:#503344!important}
+#board .toolbar button{font-size:11px!important}
+.kit-removed td{background:#f8f2f4!important}
+.removed-product{color:#a77e8e!important}
+@media(max-width:850px){.wrap{width:calc(100% - 28px)!important}.hero{align-items:flex-start;flex-direction:column}.meta{justify-content:flex-start}.access-layout{grid-template-columns:1fr}.site-nav{height:auto;min-height:72px;align-items:flex-start;padding:12px 0;flex-direction:column;gap:8px}.site-brand{min-width:0}.nav-links{gap:2px}.nav-links a{padding:8px 11px}}
+@media(max-width:600px){.wrap{width:calc(100% - 16px)!important}.site-brand img{width:58px;height:44px}.site-brand strong{font-size:23px}.hero h1{font-size:34px!important}.hero .sub{font-size:10px!important;letter-spacing:1.8px}.meta{width:100%}.pill{flex:1;min-width:0;padding:10px}.panel,.kit-panel{padding:14px!important;border-radius:14px!important}.order-head,.board-order .order-head{grid-template-columns:1fr 1fr}.order-number{grid-column:1/-1}.totals{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.toolbar button{width:auto!important}.nav-links a{font-size:11px}}
+
 </style></head><body><main class="wrap">
-<section class="hero"><div><div class="brand"><img src="/pepMosa-logo.jpg?v=5" alt="PEPMOSA logo" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback')"></div><h1>GROUP BUY<br>ORDER FORM</h1><p class="sub">Please complete your order details below.</p></div><div class="meta"><div class="pill"><b>GROUP BUY</b><span id="gbName">To be announced</span></div><div class="pill"><b>ORDER DEADLINE</b><span id="deadline">To be announced</span></div></div></section><div class="shipping-legend"><span class="shiptag">Luzon · ₱100</span><span class="shiptag">Visayas · ₱150</span><span class="shiptag">Mindanao · ₱180</span></div><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
-<section class="panel" id="gate"><h2>Buyer access</h2><p>Enter the email address used for your approved Admin Fee payment. The system will check your payment status.</p><div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><button id="check">CHECK PAYMENT & OPEN ORDER FORM</button><p id="msg" class="muted"></p></section>
+<nav class="site-nav"><div class="site-brand"><img src="/pepMosa-logo.jpg?v=5" alt="PEPMOSA"><div><strong>PEPMOSA</strong><small>GROUP BUY</small></div></div><div class="nav-links"><a class="active" href="#gate">Order Access</a><a href="#board">Community Orders</a></div></nav><section class="hero"><div><div class="brand"><img src="/pepMosa-logo.jpg?v=5" alt="PEPMOSA logo" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback')"></div><h1>GROUP BUY<br>ORDER FORM</h1><p class="sub">Please complete your order details below.</p></div><div class="meta"><div class="pill"><b>GROUP BUY</b><span id="gbName">To be announced</span></div><div class="pill"><b>ORDER DEADLINE</b><span id="deadline">To be announced</span></div></div></section><div class="shipping-legend"><span class="shiptag">Luzon · ₱100</span><span class="shiptag">Visayas · ₱150</span><span class="shiptag">Mindanao · ₱180</span></div><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
+<div class="access-layout"><section class="panel" id="gate"><h2>Buyer access</h2><p>Enter the email address used for your approved Admin Fee payment. The system will check your payment status.</p><div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><button id="check">CHECK PAYMENT & OPEN ORDER FORM</button><p id="msg" class="muted"></p></section></div>
 <section class="panel hidden" id="mine"><div class="toolbar"><div><h2>My Order Slot</h2><p class="muted">You can edit only the order associated with your verified email.</p></div><button class="secondary" id="logout" style="width:auto">SIGN OUT</button></div><div class="mine-layout"><div id="myOrder"></div><aside class="kit-panel"><div class="kit-head"><div><span class="kit-kicker">LIVE GROUP BUY</span><h3>Kit Completion</h3><p>Combined quantities from all saved orders</p></div><span class="kit-icon">10</span></div><div class="kit-summary"><strong id="kitProductCount">0</strong><span>products ordered</span></div><div id="kitTotals" class="kit-list"><p class="muted">Loading kit totals...</p></div><div class="kit-note">A product can be included in the supplier order once its total reaches a complete set of 10 vials. Incomplete quantities stay on the tracker.</div></aside></div></section>
 <section class="panel"><div class="toolbar"><div><h2>Community Order Board</h2><p class="muted">All submitted orders appear here. Buyers can see each other’s name, contact number, products, quantities and totals.</p></div><button class="secondary" id="reload" style="width:auto">REFRESH BOARD</button></div><div id="board" class="orders"></div></section>
 </main>
