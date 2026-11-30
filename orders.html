@@ -264,6 +264,33 @@ input:focus,select:focus{border-color:#b78b9e!important;box-shadow:0 0 0 3px #f3
 #myOrder #save:hover{filter:brightness(1.06)!important;transform:translateY(-1px)}
 #myOrder .qty{min-width:76px}
 @media(max-width:650px){#myOrder .save-reminder{padding:10px!important}#myOrder #save{min-height:50px!important}}
+</style><style id="mobile-no-page-horizontal-scroll">
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body{position:relative!important}
+*,*::before,*::after{box-sizing:border-box}
+.wrap,main,.panel,.access-layout,.mine-layout,#publicKitTracker,#mine,#gate,#communityBoardPanel,#myOrder,#board{min-width:0!important;max-width:100%!important}
+.groupbuy-hero,.groupbuy-info,.deadline-card,.countdown-card,.toolbar,.order-head,.board-order,.board-order .items-wrap{min-width:0!important;max-width:100%!important}
+.groupbuy-hero>* , .groupbuy-info>*{min-width:0!important}
+img,svg,video,canvas{max-width:100%}
+#myOrder .items-wrap,#board .items-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch}
+#myOrder .items,#board .items{min-width:610px!important}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 20px)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+ .groupbuy-hero{width:100%!important;max-width:100%!important;overflow:hidden!important}
+ .groupbuy-logo{max-width:100%!important}
+ .intro{max-width:100%!important;overflow-wrap:anywhere}
+ .panel{width:100%!important}
+ .toolbar{flex-wrap:wrap!important}
+ .toolbar>*{min-width:0!important;max-width:100%!important}
+ .nav-links{max-width:100%!important;flex-wrap:wrap!important}
+ #myOrder .order{width:100%!important;max-width:100%!important;min-width:0!important}
+ #myOrder .order-head{width:100%!important;min-width:0!important}
+ #myOrder .inline-field,#myOrder input,#myOrder select{min-width:0!important;max-width:100%!important}
+ #myOrder .totals{width:100%!important;min-width:0!important}
+ #myOrder .total-box{min-width:0!important}
+ #publicKitTracker .kit-list{width:100%!important;min-width:0!important}
+ #board .board-order{width:100%!important;min-width:0!important}
+}
 </style></head><body><main class="wrap">
 <nav class="site-nav"><div class="site-brand"><img src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA"><div><strong>PEPMOSA</strong><small>GROUP BUY</small></div></div><div class="nav-links"><a class="active" href="#gate">Order Access</a><a href="#board" id="communityNav">Community Orders</a></div></nav><section class="hero groupbuy-hero"><img class="groupbuy-logo" src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA logo"><div class="groupbuy-name" id="gbName">GROUP BUY</div><div class="groupbuy-info"><div class="deadline-card"><span class="info-label">ORDER DEADLINE</span><strong id="deadline">To be announced</strong></div><div class="countdown-card"><span class="countdown-label">DAYS LEFT TO ORDER</span><strong id="daysLeft">—</strong></div></div></section><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
 <section class="panel" id="publicKitTracker"><div class="toolbar"><div><h2>Live Vial Tracker</h2><p class="muted">Live product totals and kit completion progress. Buyer names and order details are kept private here.</p></div><span class="kit-kicker">LIVE GROUP BUY</span></div><aside class="kit-panel"><div class="kit-head"><div><span class="kit-kicker">LIVE GROUP BUY</span><h3>Kit Completion</h3><p>Combined quantities from all saved orders</p></div><span class="kit-icon">10</span></div><div class="kit-summary"><strong id="kitProductCount">0</strong><span>products ordered</span></div><div id="kitTotals" class="kit-list"><p class="muted">Loading kit totals...</p></div><div class="kit-note">A product can be included in the supplier order once its total reaches a complete set of 10 vials. Incomplete quantities stay on the tracker.</div></aside></section>
