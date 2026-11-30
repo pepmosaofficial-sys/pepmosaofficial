@@ -100,7 +100,7 @@ button{padding:10px 14px;background:var(--wine);color:#fff;border:1px solid var(
   body.innerHTML=list.length?list.map(item=>{
     const remainder=item.qty%10;
     const action=remainder?`<button class="red" onclick="removeIncompleteKit('${item.id}')">REMOVE INCOMPLETE KIT</button>`:'—';
-    return `<tr><td><b>${esc(item.name)}</b></td><td>${item.orders.size}</td><td><b>${item.qty}</b> vials</td><td>${Math.floor(item.qty/10)} complete kit${Math.floor(item.qty/10)===1?'':'s'}</td><td>${remainder?remainder+' / 10 vials':'Kumpleto'}</td><td>${action}</td></tr>`;
+    return `<tr><td><b>${esc(item.name)}</b></td><td>${item.orders.size}</td><td><b>${item.qty}</b> vials</td><td>${Math.floor(item.qty/10)} complete kit${Math.floor(item.qty/10)===1?'':'s'}</td><td>${remainder?remainder+' / 10 vials':'Complete'}</td><td>${action}</td></tr>`;
   }).join(''):'<tr><td colspan="6">No products with submitted orders yet.</td></tr>';
   const riskLines=[];
   list.forEach(product=>{
