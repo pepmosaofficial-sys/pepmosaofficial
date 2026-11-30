@@ -291,6 +291,59 @@ img,svg,video,canvas{max-width:100%}
  #publicKitTracker .kit-list{width:100%!important;min-width:0!important}
  #board .board-order{width:100%!important;min-width:0!important}
 }
+</style>
+<style id="mobile-order-cards">
+@media(max-width:620px){
+  /* Buyer order rows become cards: no sideways table scrolling */
+  #myOrder .items-wrap,#board .items-wrap{
+    overflow:visible!important;width:100%!important;max-width:100%!important;
+    border:0!important;border-radius:0!important;
+  }
+  #myOrder .items,#board .items{
+    display:block!important;width:100%!important;min-width:0!important;
+    table-layout:auto!important;border:0!important;border-spacing:0!important;
+  }
+  #myOrder .items thead,#board .items thead{display:none!important}
+  #myOrder .items tbody,#board .items tbody{display:grid!important;gap:10px!important;width:100%!important}
+  #myOrder .items tr,#board .items tr{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px 10px!important;width:100%!important;min-width:0!important;
+    padding:11px!important;border:1px solid #eadde1!important;border-radius:12px!important;
+    background:#fff!important;box-shadow:0 3px 10px rgba(80,53,65,.045)!important;
+  }
+  #myOrder .items td,#board .items td{
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    min-width:0!important;width:auto!important;padding:0!important;border:0!important;
+    background:transparent!important;overflow-wrap:anywhere!important;
+  }
+  #myOrder .items td::before,#board .items td::before{
+    content:attr(data-label);display:block!important;margin:0 0 5px!important;
+    color:#8a6c7a!important;font-size:9px!important;font-weight:800!important;
+    letter-spacing:.65px!important;line-height:1.2!important;
+  }
+  #myOrder .items td:first-child,#board .items td:first-child{display:none!important}
+  #myOrder .items td:nth-child(2),#board .items td:nth-child(2){grid-column:1/-1!important}
+  #myOrder .items td:nth-child(2) select,#board .items td:nth-child(2) select{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    min-height:43px!important;font-size:13px!important;
+  }
+  #myOrder .items td:nth-child(3) input,#myOrder .items td:nth-child(4) input{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    min-height:42px!important;font-size:13px!important;
+  }
+  #myOrder .items td:nth-child(5),#board .items td:nth-child(5){
+    font-size:14px!important;font-weight:900!important;align-items:flex-start!important;
+  }
+  #myOrder .items td:last-child,#board .items td:last-child{
+    align-items:flex-end!important;justify-content:flex-end!important;
+  }
+  #myOrder .items td:last-child::before,#board .items td:last-child::before{content:""!important;margin:0!important}
+  #myOrder .items .remove{min-width:36px!important;min-height:36px!important}
+  #myOrder .items .product-cell{width:100%!important;min-width:0!important}
+  #myOrder .items .my-risk{font-size:9px!important}
+  #board .items td:nth-child(3),#board .items td:nth-child(4){font-size:12px!important}
+  #myOrder .items .line-total,#board .items .line-total{white-space:normal!important}
+}
 </style></head><body><main class="wrap">
 <nav class="site-nav"><div class="site-brand"><img src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA"><div><strong>PEPMOSA</strong><small>GROUP BUY</small></div></div><div class="nav-links"><a class="active" href="#gate">Order Access</a><a href="#board" id="communityNav">Community Orders</a></div></nav><section class="hero groupbuy-hero"><img class="groupbuy-logo" src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA logo"><div class="groupbuy-name" id="gbName">GROUP BUY</div><div class="groupbuy-info"><div class="deadline-card"><span class="info-label">ORDER DEADLINE</span><strong id="deadline">To be announced</strong></div><div class="countdown-card"><span class="countdown-label">DAYS LEFT TO ORDER</span><strong id="daysLeft">—</strong></div></div></section><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
 <section class="panel" id="publicKitTracker"><div class="toolbar"><div><h2>Live Vial Tracker</h2><p class="muted">Live product totals and kit completion progress. Buyer names and order details are kept private here.</p></div><span class="kit-kicker">LIVE GROUP BUY</span></div><aside class="kit-panel"><div class="kit-head"><div><span class="kit-kicker">LIVE GROUP BUY</span><h3>Kit Completion</h3><p>Combined quantities from all saved orders</p></div><span class="kit-icon">10</span></div><div class="kit-summary"><strong id="kitProductCount">0</strong><span>products ordered</span></div><div id="kitTotals" class="kit-list"><p class="muted">Loading kit totals...</p></div><div class="kit-note">A product can be included in the supplier order once its total reaches a complete set of 10 vials. Incomplete quantities stay on the tracker.</div></aside></section>
