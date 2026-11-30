@@ -2,8 +2,15 @@
 :root{--p:#cf347e;--d:#852451;--ink:#2c1c27;--line:#f1d8e5;--bg:#fff7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}.top{background:linear-gradient(120deg,#852451,#d94b91);color:#fff;padding:24px max(16px,calc((100% - 1250px)/2));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.top a{color:#fff;text-decoration:none;border:1px solid #ffffff80;padding:10px 13px;border-radius:9px}.wrap{max-width:1250px;margin:22px auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 5px 20px #6d1f410a}.setting label{display:block;color:#806b78;font-size:12px;font-weight:bold;margin-bottom:8px}.setting input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font-size:18px;font-weight:bold;color:var(--d)}button{border:0;border-radius:9px;padding:10px 14px;background:var(--p);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}.soft{background:#fbe8f1;color:var(--d)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.metric small{color:#806b78;font-weight:bold}.metric strong{display:block;font-size:22px;color:var(--d);margin-top:7px}.bar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bar h2{margin:0}.bar input{padding:11px;border:1px solid var(--line);border-radius:9px;min-width:230px}.table{width:100%;max-width:100%;overflow:visible;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;background:white}th,td{min-width:0;width:auto;overflow-wrap:anywhere}th:nth-child(1),td:nth-child(1){width:6%}th:nth-child(2),td:nth-child(2){width:10%}th:nth-child(3),td:nth-child(3){width:12%}th:nth-child(4),td:nth-child(4){width:8%}th:nth-child(5),td:nth-child(5){width:10%}th:nth-child(6),td:nth-child(6){width:9%}th:nth-child(7),td:nth-child(7){width:8%}th:nth-child(8),td:nth-child(8){width:10%}th:nth-child(9),td:nth-child(9){width:9%}th:nth-child(10),td:nth-child(10){width:9%}th:nth-child(11),td:nth-child(11){width:9%}th{background:#fff0f6;color:var(--d);text-align:center;font-size:10px;line-height:1.25;text-transform:uppercase;vertical-align:middle}td,th{padding:8px 4px;border-bottom:1px solid #f3e6ed;font-size:11px;white-space:normal}td.r{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:normal;word-break:normal;font-size:10px}td:first-child{font-weight:bold}td:nth-child(2),td:nth-child(3){text-align:left}td:last-child{white-space:nowrap}td:last-child button{padding:5px 6px;font-size:9px;margin:1px 0}.profit{color:#16865d;font-weight:bold}.foot{color:#806b78;font-size:12px;margin:13px 2px 28px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr}.top{padding:18px}.card{padding:10px}th,td{padding:6px 2px;font-size:9px}td.r{font-size:8px}th{font-size:8px}td:last-child button{font-size:8px;padding:4px 3px}}@media(max-width:420px){.setting input{font-size:15px;padding:10px}.grid{grid-template-columns:1fr 1fr}}
  .price-edit{width:125px;max-width:100%;padding:9px 8px;border:1px solid #e5cbd3;border-radius:8px;background:#fffefd;color:#49343d;font-weight:700;font-size:13px}.loss{color:#b44e60;font-weight:bold}.hint{color:#806b78;font-size:12px}.table{overflow:auto!important}table{min-width:1050px!important;table-layout:auto!important}th{background:#80556a!important;color:white!important}.selling-price-cell{background:#effaf3!important}.price-edit.selling-price{color:#16834f!important;background:#f1fff6!important;border:1px solid #8bd3a9!important;font-weight:800!important}.selling-price-cell::before{content:"";}.cloud-status{font-size:11px;font-weight:800;letter-spacing:.3px;color:#fff;background:#ffffff20;border:1px solid #ffffff55;border-radius:999px;padding:7px 11px}.auth-wrap{max-width:430px;margin:70px auto;padding:0 16px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 35px #6d1f4114}.auth-card h2{color:var(--d);margin:0 0 8px}.auth-card p{color:#806b78;font-size:13px}.auth-card label{display:block;font-size:11px;font-weight:800;color:#806b78;margin:14px 0 6px}.auth-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font-size:15px}.auth-error{color:#b4234b;font-size:12px;min-height:18px;margin-top:10px}</style></head><body><header class="top"><div><div class="brand">PEPMOSA OFFICIAL</div><div>Finance • Manufacturer & Selling Price Calculator</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="cloudStatus" class="cloud-status">Connecting to secure cloud…</span><a href="admin.html">← Back to Admin</a></div></header><section id="financeLogin" class="auth-wrap" hidden><div class="auth-card"><h2>Finance Admin Login</h2><p>Sign in with your PEPMOSA Admin account to access the shared finance price list.</p><label for="financeEmail">ADMIN EMAIL</label><input id="financeEmail" type="email" autocomplete="username" value="pepmosaofficial@gmail.com"><label for="financePassword">PASSWORD</label><input id="financePassword" type="password" autocomplete="current-password" placeholder="Enter admin password"><button id="financeLoginBtn" style="width:100%;margin-top:16px">SIGN IN & LOAD CLOUD DATA</button><div id="financeLoginError" class="auth-error"></div></div></section><main id="financeMain" class="wrap" hidden>
 <section class="grid"><div class="card setting"><label>MANUFACTURER CONVERSION (PHP / USD)</label><input id="mr" type="number" step=".01" value="65.5"></div><div class="card setting"><label>SELLING CONVERSION (PHP / USD)</label><input id="sr" type="number" step=".01" value="66"></div><div class="card setting"><label>MARKUP PER VIAL (USD)</label><input id="mkUsd" type="number" min="0" step=".01" value="0.80"></div></section>
-<div><button id="save">SAVE ALL CHANGES</button><button id="publish" style="background:linear-gradient(135deg,#df4f91,#a91e66);color:#fff;margin-left:8px">PUBLISH PRICES TO CUSTOMER ORDER FORM</button><button class="soft" id="reset">RESET DEFAULTS</button><button class="soft" id="add">+ ADD PRODUCT</button><button class="soft" id="export">EXPORT CSV</button><button class="soft" id="import">IMPORT CSV</button><input id="file" type="file" accept=".csv" hidden></div>
+<div><button id="save">SAVE ALL CHANGES</button><button id="publish" style="background:linear-gradient(135deg,#df4f91,#a91e66);color:#fff;margin-left:8px">REVIEW CUSTOMER PRICE CHANGES</button><button class="soft" id="reset">RESET DEFAULTS</button><button class="soft" id="add">+ ADD PRODUCT</button><button class="soft" id="export">EXPORT CSV</button><button class="soft" id="import">IMPORT CSV</button><input id="file" type="file" accept=".csv" hidden></div>
 <section class="metrics"><div class="card metric"><small>PRODUCTS</small><strong id="count">0</strong></div><div class="card metric"><small>PRODUCTS WITH CUSTOM PRICES</small><strong id="customCount">0</strong></div><div class="card metric"><small>SELLING CONVERSION</small><strong id="sv">₱66.00 / USD</strong></div></section>
+<section class="card" id="publishPreview" hidden style="margin:14px 0;border:2px solid #d94f91">
+ <div class="bar"><h2>Customer Price Review</h2><button class="soft" id="closePreview">CLOSE PREVIEW</button></div>
+ <p id="previewSummary" class="hint">Review the differences before publishing.</p>
+ <div class="table" style="max-height:420px;overflow:auto"><table><thead><tr><th>Code</th><th>Product</th><th>Current Customer Price / Vial</th><th>Finance Selling Price / Vial</th><th>Change</th></tr></thead><tbody id="previewRows"></tbody></table></div>
+ <p class="foot">Nothing changes in the customer order form until you confirm publishing below. Submitted orders keep the price saved when the buyer submitted them.</p>
+ <button id="confirmPublish" style="background:linear-gradient(135deg,#df4f91,#a91e66);color:#fff">CONFIRM & PUBLISH REVIEWED PRICES</button>
+</section>
 <section class="card"><div class="bar"><h2>Editable Product Price List</h2><input id="search" placeholder="Search code or product…"></div><div class="table" id="priceScroller"><table><thead><tr><th>Code</th><th>Product</th><th>Specification</th><th>Original Manufacturer Price (USD / Vial)</th><th>Manufacturer Ref. / Vial (₱)</th><th>Markup / Vial (USD)</th><th>My Cost / Vial (₱)</th><th>My Selling Price / Vial (₱)</th><th>Profit / Vial (₱)</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <p class="foot">Manufacturer reference is only a guide. Finance edits are saved as your private cloud master pricelist. Click PUBLISH PRICES TO CUSTOMER ORDER FORM when you are ready to make the selling prices live. Publishing updates the customer catalog for future submissions only; prices already saved on submitted orders remain unchanged.</p></main>
 <script>
@@ -138,10 +145,46 @@ window.setPrice=(id,key,value)=>{const p=products.find(x=>String(x.id)===String(
 function loadInputs(){$('mr').value=cfg.mr;$('sr').value=cfg.sr;$('mkUsd').value=cfg.mkUsd??0.8}
 async function saveSettings(){const mr=Number($('mr').value),sr=Number($('sr').value),mkUsd=Number($('mkUsd').value);if(!Number.isFinite(mr)||!Number.isFinite(sr)||!Number.isFinite(mkUsd)||mr<=0||sr<=0||mkUsd<0)return alert('Please enter valid conversion rates and markup.');cfg={...cfg,mr,sr,mkUsd};render();const saved=await persistFinance();if(saved)alert('All finance changes saved to the PEPMOSA cloud.');else alert('Cloud save failed. Please check your connection and try again.')}
 $('save').onclick=saveSettings;
+let pendingCustomerPricePreview=[];
+let pendingPreviewSignature='';
+function currentFinanceSignature(){return JSON.stringify({products,settings:cfg})}
+async function reviewCustomerPrices(){
+ const btn=$('publish');btn.disabled=true;btn.textContent='LOADING CUSTOMER PRICES…';
+ try{
+  const {data,error}=await S.from('products').select('product_code,product_name,strength,price_per_vial');
+  if(error)throw error;
+  const byCode=new Map((data||[]).map(p=>[String(p.product_code||'').trim().toUpperCase(),p]));
+  const matched=[],unmatched=[];
+  for(const p of products){
+   const row=byCode.get(String(p.code||'').trim().toUpperCase());
+   if(!row){unmatched.push(p.code);continue}
+   const current=Number(row.price_per_vial||0);
+   const proposed=Number(Number(sellOf(p)).toFixed(2));
+   const delta=Number((proposed-current).toFixed(2));
+   matched.push({code:p.code,name:row.product_name||p.name,strength:row.strength||p.spec,current,proposed,delta});
+  }
+  pendingCustomerPricePreview=matched;
+  pendingPreviewSignature=currentFinanceSignature();
+  const changed=matched.filter(x=>Math.abs(x.delta)>=0.01);
+  const increases=changed.filter(x=>x.delta>0),decreases=changed.filter(x=>x.delta<0);
+  const largest=changed.slice().sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
+  $('previewSummary').textContent=matched.length+' products matched. '+changed.length+' prices would change ('+increases.length+' increase, '+decreases.length+' decrease). '+unmatched.length+' Finance codes have no customer catalog match.'+(largest?' Largest change: '+largest.code+' '+(largest.delta>0?'+':'')+php(largest.delta)+'.':' No price changes.');
+  $('previewRows').innerHTML=matched.slice().sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).map(x=>'<tr><td><b>'+safe(x.code)+'</b></td><td>'+safe(x.name)+' '+safe(x.strength)+'</td><td>'+php(x.current)+'</td><td>'+php(x.proposed)+'</td><td style="font-weight:800;color:'+(x.delta>0?'#16834a':x.delta<0?'#b4234b':'#806b78')+'">'+(x.delta>0?'+':'')+php(x.delta)+'</td></tr>').join('')||'<tr><td colspan="5">No matching products found.</td></tr>';
+  $('publishPreview').hidden=false;
+  $('confirmPublish').disabled=matched.length===0||unmatched.length>0;
+  $('confirmPublish').textContent=unmatched.length?'RESOLVE UNMATCHED PRODUCT CODES FIRST':'CONFIRM & PUBLISH REVIEWED PRICES';
+  $('publishPreview').scrollIntoView({behavior:'smooth',block:'start'});
+  cloudStatus('Customer price preview ready · '+matched.length+' matched');
+ }catch(e){console.error(e);cloudStatus('Unable to preview customer prices');alert(e.message||'Could not load the current customer catalog.')}
+ finally{btn.disabled=false;btn.textContent='REVIEW CUSTOMER PRICE CHANGES'}
+}
 async function publishCustomerPrices(){
  if(!cloudReady)return alert('Connect to the PEPMOSA cloud before publishing.');
- if(!confirm('Publish the current Finance Selling Prices to the customer order form? This updates prices for future orders only. Existing submitted order totals will remain unchanged.'))return;
- const btn=$('publish');btn.disabled=true;btn.textContent='PUBLISHING…';
+ if(!pendingCustomerPricePreview.length||pendingPreviewSignature!==currentFinanceSignature())return alert('Please review the latest customer price changes first.');
+ const changed=pendingCustomerPricePreview.filter(x=>Math.abs(x.delta)>=0.01);
+ const increases=changed.filter(x=>x.delta>0).length,decreases=changed.filter(x=>x.delta<0).length;
+ if(!confirm('You reviewed '+pendingCustomerPricePreview.length+' matched products. Publishing will change '+changed.length+' customer prices ('+increases+' increase, '+decreases+' decrease). Existing submitted order prices will remain unchanged. Continue?'))return;
+ const btn=$('confirmPublish');btn.disabled=true;btn.textContent='PUBLISHING…';
  try{
   const saved=await persistFinance();
   if(!saved)throw new Error('Finance changes could not be saved to the cloud. Please retry.');
@@ -150,12 +193,14 @@ async function publishCustomerPrices(){
   const count=Number(data?.updated_products||0);
   const skipped=Array.isArray(data?.unmatched_finance_codes)?data.unmatched_finance_codes:[];
   cloudStatus('✓ Customer prices published · '+count+' products');
-  if(skipped.length)alert('Published '+count+' products. These Finance codes were not found in the customer catalog and were skipped: '+skipped.join(', '));
-  else alert('Successfully published '+count+' product prices to the customer order form. Existing submitted orders were not changed.');
+  $('publishPreview').hidden=true;pendingCustomerPricePreview=[];pendingPreviewSignature='';
+  alert('Successfully published '+count+' product prices to the customer order form. Existing submitted orders were not changed.');
  }catch(e){console.error('Customer price publish failed:',e);cloudStatus('Publish failed — customer prices unchanged');alert(e.message||'Unable to publish customer prices.')}
- finally{btn.disabled=false;btn.textContent='PUBLISH PRICES TO CUSTOMER ORDER FORM'}
+ finally{btn.disabled=false;btn.textContent='CONFIRM & PUBLISH REVIEWED PRICES'}
 }
-$('publish').onclick=publishCustomerPrices;
+$('publish').onclick=reviewCustomerPrices;
+$('confirmPublish').onclick=publishCustomerPrices;
+$('closePreview').onclick=()=>{$('publishPreview').hidden=true};
 
 $('reset').onclick=()=>{if(!confirm('Reset conversion rates and default markup? Your custom product prices will be kept.'))return;cfg={...cfg,mr:65.5,sr:66,mkUsd:0.8};loadInputs();persistFinance();render()};
 $('search').oninput=render;
