@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PEPMOSA | GB 5 Price List</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--wine:#790b3c;--deep:#4a0828;--pink:#c84d80;--pale:#fff0f6;--line:#efd0dc;--ink:#42152b;--muted:#8c7180}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff7fa,#fceaf1 60%,#fffafd);color:var(--ink);font:14px/1.45 Arial,sans-serif}.page{max-width:1080px;margin:auto;padding:24px 18px 52px}
+.hero{position:relative;overflow:hidden;padding:30px 32px;border-radius:20px;background:radial-gradient(ellipse at 85% 15%,#d66c98 0,transparent 36%),linear-gradient(120deg,#570a2e,#941b50 58%,#6c1038);color:#fff;box-shadow:0 14px 35px #7d194026}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#f7cada}.hero h1{margin:8px 0 4px;font:600 clamp(28px,5vw,42px) Georgia,serif;letter-spacing:.3px}.hero p{margin:0;color:#f8dce7;font-size:13px}.logo{position:absolute;right:30px;top:25px;width:78px;height:78px;object-fit:contain;opacity:.9}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 14px;flex-wrap:wrap}.toolbar h2{margin:0;font:600 22px Georgia,serif;color:var(--wine)}.search{width:min(100%,320px);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}.search:focus{border-color:#bd6c8e;box-shadow:0 0 0 3px #eac4d333}
+.count{font-size:11px;color:var(--muted);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid #eed9e1;border-radius:12px;background:#fff;box-shadow:0 3px 12px #6e19300a}.name{font-size:13px;font-weight:700;color:#513444}.strength{font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}.price{flex:0 0 auto;text-align:right;font-weight:800;color:var(--wine);font-size:14px;white-space:nowrap}.unit{display:block;color:#a58d98;font-size:9px;font-weight:500;letter-spacing:.4px}.state{padding:26px;text-align:center;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px}.foot{text-align:center;margin:24px 0 0;color:#9b8190;font-size:10px;letter-spacing:.4px}
+@media(max-width:620px){.page{padding:13px 12px 35px}.hero{padding:24px 20px;border-radius:16px}.logo{width:54px;height:54px;right:17px;top:16px;opacity:.65}.hero h1{max-width:75%}.grid{grid-template-columns:1fr;gap:7px}.item{padding:12px 13px}.toolbar{align-items:stretch}.search{width:100%}}
+</style></head><body><main class="page">
+<header class="hero"><div class="eyebrow">PEPMOSA · GROUP BUY 05</div><h1>GB 5 Price List</h1><p>Official customer price list · Selling price per vial</p><img class="logo" src="/pepmosa-logo.png.png" alt="PEPMOSA" onerror="this.style.display='none'"></header>
+<div class="toolbar"><h2>Product Catalogue</h2><input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products"></div>
+<p class="count" id="count">Loading current selling prices...</p><div class="grid" id="products"><div class="state">Loading price list...</div></div>
+<p class="foot">PEPMOSA · GB 5 · All prices are in Philippine Peso (PHP)</p></main>
+<script>
+const sb=supabase.createClient('https://hknjhcymnfiyzcowpkzf.supabase.co','sb_publishable_gj7qsqqZtVfUpoTIl4EWyQ_niJisnrV');
+const el=id=>document.getElementById(id);let products=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function label(p){return [p.product_name,p.strength].filter(Boolean).join(' ').replace(/\s+/g,' ').trim()}
+function render(){const q=el('search').value.trim().toLowerCase();const shown=products.filter(p=>label(p).toLowerCase().includes(q));el('count').textContent=shown.length+' products';el('products').innerHTML=shown.length?shown.map(p=>'<article class="item"><div class="name">'+esc(label(p))+'</div><div class="price">'+money(p.price_per_vial)+'<span class="unit">PER VIAL</span></div></article>').join(''):'<div class="state">No matching products found.</div>'}
+async function load(){try{const {data,error}=await sb.from('products').select('product_name,strength,price_per_vial').eq('is_active',true).order('product_name');if(error)throw error;products=data||[];render()}catch(e){el('count').textContent='';el('products').innerHTML='<div class="state">Unable to load the price list right now. Please try again later.</div>';}}
+el('search').addEventListener('input',render);load();
+</script></body></html>
