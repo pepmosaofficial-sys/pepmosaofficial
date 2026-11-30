@@ -344,6 +344,51 @@ img,svg,video,canvas{max-width:100%}
   #board .items td:nth-child(3),#board .items td:nth-child(4){font-size:12px!important}
   #myOrder .items .line-total,#board .items .line-total{white-space:normal!important}
 }
+</style><style id="pepmosa-pink-refresh">
+:root{
+ --wine:#a51b5b!important;--berry:#d63384!important;--hot:#f04f9b!important;
+ --ink:#63213f!important;--muted:#98627c!important;--line:#efb5d0!important;
+ --pale:#ffe3f0!important;--white:#fff8fc!important;
+}
+html,body{background-color:#fff0f7!important;color:#63213f!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,#ffd2e6 0,transparent 38%),linear-gradient(180deg,#fff5fa 0%,#ffeaf4 55%,#fff7fb 100%)!important}
+.panel,.mine-layout,.access-layout,#myOrder,#gate,#communityBoardPanel,.board-order{
+ border-color:#efc0d5!important;background:#fffafd!important;
+ box-shadow:0 8px 24px rgba(179,52,112,.09)!important;
+}
+.hero,.groupbuy-hero{
+ border-color:#ee9fc2!important;
+ background:linear-gradient(120deg,#f8b8d5 0%,#ffe6f1 48%,#f9c7df 100%)!important;
+}
+h1,h2,h3,.section-title,.toolbar strong{color:#9c245c!important}
+label,.field-label{color:#9a4b70!important}
+input,select,textarea,.contact-value,.board-name,.total-box{
+ border-color:#edc5d8!important;background:#fff5fa!important;color:#63213f!important;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #f4a8cb!important;border-color:#dc5794!important}
+button,.btn,.action-button{
+ border-color:#e6a4c2!important;background:linear-gradient(110deg,#e85b9a,#bd3478)!important;
+ color:#fff!important;box-shadow:0 5px 14px rgba(189,52,120,.16)!important;
+}
+button.secondary,.btn.secondary{background:#fff0f7!important;color:#a12b62!important}
+#myOrder .save-reminder{
+ border-color:#f0a6c8!important;border-left-color:#d83f88!important;
+ background:linear-gradient(100deg,#fff0f7,#fff9fc)!important;color:#96305f!important;
+}
+#myOrder .save-reminder span{color:#965b78!important}
+#myOrder #save{
+ background:linear-gradient(105deg,#ed5b9b,#b72e72)!important;
+ box-shadow:0 8px 18px rgba(183,46,114,.24)!important;
+}
+.total-box{background:linear-gradient(110deg,#fff2f8,#fffafd)!important}
+.total-box.grand{background:linear-gradient(110deg,#d94c8d,#a92364)!important;border-color:#a92364!important;color:#fff!important}
+.total-box.grand *{color:#fff!important}
+#publicKitTracker.panel{background:linear-gradient(110deg,#fff5fa,#fce5ef 60%,#f8dce9)!important;border-color:#efbfd4!important}
+#publicKitTracker .kit-item{background:#fff9fc!important;border-color:#f0cada!important}
+@media(max-width:620px){
+ .wrap{background:transparent!important}
+ #myOrder .items tr,#board .items tr{border-color:#f0c6d9!important;background:#fff8fc!important}
+}
 </style></head><body><main class="wrap">
 <nav class="site-nav"><div class="site-brand"><img src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA"><div><strong>PEPMOSA</strong><small>GROUP BUY</small></div></div><div class="nav-links"><a class="active" href="#gate">Order Access</a><a href="#board" id="communityNav">Community Orders</a></div></nav><section class="hero groupbuy-hero"><img class="groupbuy-logo" src="/pepmosa-logo.png.png?v=1" alt="PEPMOSA logo"><div class="groupbuy-name" id="gbName">GROUP BUY</div><div class="groupbuy-info"><div class="deadline-card"><span class="info-label">ORDER DEADLINE</span><strong id="deadline">To be announced</strong></div><div class="countdown-card"><span class="countdown-label">DAYS LEFT TO ORDER</span><strong id="daysLeft">—</strong></div></div></section><p class="intro">Choose your products from the dropdown. Price per vial and line totals will calculate automatically.</p>
 <section class="panel" id="publicKitTracker"><div class="toolbar"><div><h2>Live Vial Tracker</h2><p class="muted">Live product totals and kit completion progress. Buyer names and order details are kept private here.</p></div><span class="kit-kicker">LIVE GROUP BUY</span></div><aside class="kit-panel"><div class="kit-head"><div><span class="kit-kicker">LIVE GROUP BUY</span><h3>Kit Completion</h3><p>Combined quantities from all saved orders</p></div><span class="kit-icon">10</span></div><div class="kit-summary"><strong id="kitProductCount">0</strong><span>products ordered</span></div><div id="kitTotals" class="kit-list"><p class="muted">Loading kit totals...</p></div><div class="kit-note">A product can be included in the supplier order once its total reaches a complete set of 10 vials. Incomplete quantities stay on the tracker.</div></aside></section>
