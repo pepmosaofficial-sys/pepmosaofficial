@@ -13,19 +13,23 @@ const $=id=>document.getElementById(id);
 function read(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}}
 const defaultCfg={mr:65.5,sr:66,mkUsd:0.8};
 let products=read('pepfin-products-v2',seed),cfg=read('pepfin-settings',defaultCfg);
-let cloudReady=false,cloudQueue=Promise.resolve();
+let cloudReady=false,cloudQueue=Promise.resolve(),cloudWritePending=0,lastCloudUpdatedAt=null;
 function saveLocal(){localStorage.setItem('pepfin-products-v2',JSON.stringify(products));localStorage.setItem('pepfin-settings',JSON.stringify(cfg))}
 function cloudStatus(message){$('cloudStatus').textContent=message}
 function persistFinance(){
  saveLocal();
  if(!cloudReady)return Promise.resolve(false);
  const snapshot={products:JSON.parse(JSON.stringify(products)),settings:{...cfg}};
+ cloudWritePending++;
  cloudStatus('Saving to PEPMOSA cloud…');
  cloudQueue=cloudQueue.catch(()=>{}).then(async()=>{
-  const {error}=await S.rpc('save_pepmosa_finance_state',{p_products:snapshot.products,p_settings:snapshot.settings});
-  if(error)throw error;
-  cloudStatus('✓ Saved to PEPMOSA cloud');
-  return true;
+  try{
+   const {data,error}=await S.rpc('save_pepmosa_finance_state',{p_products:snapshot.products,p_settings:snapshot.settings});
+   if(error)throw error;
+   lastCloudUpdatedAt=data&&data.updated_at?data.updated_at:lastCloudUpdatedAt;
+   cloudStatus('✓ Saved to PEPMOSA cloud');
+   return true;
+  }finally{cloudWritePending=Math.max(0,cloudWritePending-1)}
  }).catch(error=>{
   console.error('Finance cloud save failed:',error);
   cloudStatus('Cloud save failed — please retry');
@@ -48,14 +52,16 @@ async function connectFinanceCloud(){
  const {data,error}=await S.rpc('get_pepmosa_finance_state');
  if(error)throw error;
  if(data&&Array.isArray(data.products)){
+  lastCloudUpdatedAt=data.updated_at||null;
   products=data.products;
   cfg={...defaultCfg,...(data.settings||{})};
   saveLocal();
  }else{
   // First authorized device migrates its existing local price list into the shared cloud record.
   cfg={...defaultCfg,...cfg};
-  const {error:saveError}=await S.rpc('save_pepmosa_finance_state',{p_products:products,p_settings:cfg});
+  const {data:initialSave,error:saveError}=await S.rpc('save_pepmosa_finance_state',{p_products:products,p_settings:cfg});
   if(saveError)throw saveError;
+  lastCloudUpdatedAt=initialSave&&initialSave.updated_at?initialSave.updated_at:null;
  }
  cloudReady=true;
  $('financeMain').hidden=false;
@@ -73,6 +79,17 @@ $('financeLoginBtn').onclick=async()=>{
  finally{$('financeLoginBtn').disabled=false;$('financeLoginBtn').textContent='SIGN IN & LOAD CLOUD DATA'}
 };
 connectFinanceCloud().catch(e=>{console.error(e);cloudStatus('Unable to connect to cloud');$('financeLogin').hidden=false;$('financeMain').hidden=true;$('financeLoginError').textContent=e.message||'Unable to load finance data. Please refresh.'});
+async function refreshFinanceFromCloud(){
+ if(!cloudReady||cloudWritePending>0)return;
+ const {data,error}=await S.rpc('get_pepmosa_finance_state');
+ if(error||!data||!Array.isArray(data.products))return;
+ if(data.updated_at&&data.updated_at!==lastCloudUpdatedAt){
+  products=data.products;cfg={...defaultCfg,...(data.settings||{})};
+  lastCloudUpdatedAt=data.updated_at;saveLocal();loadInputs();render();
+  cloudStatus('✓ Updated from another device');
+ }
+}
+setInterval(()=>refreshFinanceFromCloud().catch(e=>console.warn('Finance cloud refresh:',e)),15000);
 function php(n){return '₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function usd(n){return '$'+Number(n||0).toFixed(2)}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
